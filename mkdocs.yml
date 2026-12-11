@@ -1,0 +1,122 @@
+# Drop-in for publishing with Markdown at repo root (docs_dir: docs).
+# Preview build uses mkdocs.yml (docs_dir: content) instead.
+site_name: awesome-eval
+site_description: 动态演化的评测环境指南 —— AI / LLM / 语言智能体评测资料汇总
+site_author: Roman Rose
+site_url: https://romanrose.github.io/awesome-eval/
+repo_url: https://github.com/Romanrose/awesome-eval
+repo_name: Romanrose/awesome-eval
+edit_uri: edit/main/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+exclude_docs: |
+  /README.md
+  /site
+  /.venv
+  /screens
+  /.github
+  /overrides
+  /content
+  mkdocs.yml
+  mkdocs.repo-root.yml
+  PUBLISH.md
+  requirements.txt
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 切换到浅色模式
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: 跟随系统设置
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tooltips
+    - toc.follow
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\u200b\-，。；、：？！（）【】《》]+'
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Romanrose/awesome-eval
+  generator: false
+
+nav:
+  - 首页: index.md
+  - 评测基础:
+      - 英文分类索引: foundations/README.md
+      - 中文汇总: foundations/汇总.md
+      - 综合整理: foundations/synthesis.md
+      - 综合全文与来源: foundations/eval-page.md
+      - 完整题录: foundations/corpus.md
+      - 知识地图（第一问）: foundations/q1-knowledge-map.md
+      - 主干分歧（第二问）: foundations/q2-disagreements.md
+      - 暴露性测试题（第三问）: foundations/q3-questions.md
+      - X 公开讨论帖: foundations/x-public-posts.md
+  - 学者谱系: people/scholar-lineage.md
+  - 评测框架:
+      - DeepEval 同类工具地图: frameworks/deepeval-related.md
+      - DeepEval 同类补充: frameworks/deepeval-related-more.md
+      - 开源框架总目录: frameworks/opensource-frameworks-catalog.md
+      - 按数据形态选型: frameworks/framework-recommendation-for-data.md
+  - 大 Bench 讨论: discussions/big-bench-blogs-and-discussions.md
+  - 自动演化评测: evolving-evaluation/automatically-evolving-evaluation.md
+  - 更新记录: CHANGELOG.md

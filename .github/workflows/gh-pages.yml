@@ -1,0 +1,56 @@
+# Build the Material for MkDocs site and deploy it to GitHub Pages.
+# Markdown stays at the repository root. MkDocs 1.6 does not allow docs_dir
+# to be the repository root, so this workflow copies the Markdown into docs/
+# before building. docs/ and site/ are generated and are not committed.
+
+name: Deploy MkDocs site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Copy Markdown into docs
+        run: |
+          rm -rf docs
+          mkdir -p docs
+          cp README.md CHANGELOG.md index.md docs/
+          cp -a foundations people frameworks discussions evolving-evaluation stylesheets docs/
+      - name: Build
+        run: mkdocs build --strict
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

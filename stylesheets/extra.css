@@ -1,0 +1,24 @@
+/* Wide tables: horizontal scroll instead of overflowing the page */
+.md-typeset__table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.md-typeset table:not([class]) {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+}
+/* Slightly wider content column for long Chinese docs */
+@media screen and (min-width: 1600px) {
+  .md-grid {
+    max-width: 78rem;
+  }
+}
