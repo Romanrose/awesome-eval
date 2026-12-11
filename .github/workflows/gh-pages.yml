@@ -35,7 +35,7 @@ jobs:
           rm -rf docs
           mkdir -p docs
           cp README.md CHANGELOG.md index.md docs/
-          cp -a foundations people frameworks discussions evolving-evaluation stylesheets docs/
+          cp -a foundations people frameworks discussions practices evolving-evaluation stylesheets docs/
       - name: Build
         run: mkdocs build --strict
       - uses: actions/configure-pages@v5

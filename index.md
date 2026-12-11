@@ -2,7 +2,7 @@
 
 **动态演化的评测环境指南** —— AI / 大语言模型 / 语言智能体评测（eval）与基准（benchmark）的学习资料汇总。
 
-这里整理了评测的基础知识库、思想谱系、开源评测框架对比、关于 benchmark 的公开讨论，以及自动演化评测的论文与文章清单。各篇保留原来的写法与核验日期；论文、教材、课程和博客一律链接到官方来源，仓库不附带第三方 PDF、网页存档或讲义副本。
+这里整理了评测的基础知识库、思想谱系、开源评测框架对比、关于 benchmark 的公开讨论、公司与应用评测实践，以及自动演化评测的论文与文章清单。各篇保留原来的写法与核验日期；论文、教材、课程和博客一律链接到官方来源，仓库不附带第三方 PDF、网页存档或讲义副本。
 
 ## 目录
 
@@ -41,6 +41,13 @@
 | --- | --- |
 | [big-bench-blogs-and-discussions.md](discussions/big-bench-blogs-and-discussions.md) | 「大 Bench 时代」相关博客、X 长文与讨论整理（2026-12-11） |
 
+
+### [practices/](practices/company-and-app-eval-practices.md) —— 公司与应用评测实践
+
+| 文件 | 内容 |
+| --- | --- |
+| [company-and-app-eval-practices.md](practices/company-and-app-eval-practices.md) | 数据公司与 Hamel Husain 这类应用评测公司，在 OCR、RAG、workflow、agent、trace 上怎么做评测（2026-12-11） |
+
 ### [evolving-evaluation/](evolving-evaluation/automatically-evolving-evaluation.md) —— 自动演化的评测
 
 | 文件 | 内容 |
@@ -54,6 +61,7 @@
 3. 想了解人物与传统，读 [people/scholar-lineage.md](people/scholar-lineage.md)。
 4. 需要选工具时，看 [frameworks/](frameworks/opensource-frameworks-catalog.md) 下的框架地图与总目录。
 5. 关注当前讨论与前沿，读 [discussions/](discussions/big-bench-blogs-and-discussions.md) 和 [evolving-evaluation/](evolving-evaluation/automatically-evolving-evaluation.md)。
+6. 想看公司怎么做应用评测，读 [practices/company-and-app-eval-practices.md](practices/company-and-app-eval-practices.md)。
 
 ## 说明
 

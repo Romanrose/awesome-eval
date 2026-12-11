@@ -118,5 +118,6 @@ nav:
       - 开源框架总目录: frameworks/opensource-frameworks-catalog.md
       - 按数据形态选型: frameworks/framework-recommendation-for-data.md
   - 大 Bench 讨论: discussions/big-bench-blogs-and-discussions.md
+  - 公司与应用评测实践: practices/company-and-app-eval-practices.md
   - 自动演化评测: evolving-evaluation/automatically-evolving-evaluation.md
   - 更新记录: CHANGELOG.md
